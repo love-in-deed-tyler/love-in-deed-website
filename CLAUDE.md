@@ -11,3 +11,5 @@ Plain HTML and one stylesheet, no build step. Replaces the GoDaddy Website Build
 - The domain isn't connected yet. When it is, add a `CNAME` file, and never touch the domain's email (MX, TXT) settings in GoDaddy.
 - The owner is not a full-time engineer. Explain in plain language, and publish only when they say so.
 - This repo is public. Keep the private commit email set in its git config, and never add personal details.
+- Look (chosen 2026-12-17 from six mock-ups): modern and minimalist, black and white, photos first, Outfit font. Every button is gold with black words (the owner asked for this). Otherwise gold is only a small accent (logo line, thin underlines), never a background. The homepage mixes two mock-ups: full photo top and white food card, then soft gray rounded blocks. The portal keeps its own yellow look.
+- After changing `style.css`, raise the number in `style.css?v=` on every page so phones load the new one.
