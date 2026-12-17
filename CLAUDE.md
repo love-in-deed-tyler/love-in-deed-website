@@ -1,0 +1,13 @@
+# Love In Deed public website
+
+Plain HTML and one stylesheet, no build step. Replaces the GoDaddy Website Builder site at loveindeedtyler.org. Separate from the volunteer portal.
+
+- Host: GitHub Pages, free, from `main` in the `love-in-deed-tyler` organization. Every push to `main` goes live. Everything must stay at $0.
+- The header and footer are repeated in every page. Change all of them together.
+- Keep the file names: `/faq`, `/how-do-i-get-help` and `/donate` are addresses the old site used.
+- Donations and merch are on Zeffy. GitHub Pages can't receive forms, so contact is by phone and email.
+- Say "Love In Deed", never "Love Indeed".
+- Links between pages are relative, so the site works at a test address and at the real domain.
+- The domain isn't connected yet. When it is, add a `CNAME` file, and never touch the domain's email (MX, TXT) settings in GoDaddy.
+- The owner is not a full-time engineer. Explain in plain language, and publish only when they say so.
+- This repo is public. Keep the private commit email set in its git config, and never add personal details.
