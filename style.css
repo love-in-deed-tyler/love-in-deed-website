@@ -34,6 +34,10 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .row:has(.link) { column-gap: 24px; }
 
+/* Sticky header: stays at the top while you scroll. */
+header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px); transition: box-shadow 0.2s; }
+header.scrolled { box-shadow: 0 1px 0 var(--border), 0 6px 20px rgb(0 0 0 / 0.06); }
+[id] { scroll-margin-top: 110px; }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; color: inherit; font-weight: 600; text-decoration: none; }
 .mark { display: flex; align-items: center; gap: 7px; font-size: 23px; font-weight: 700; line-height: 1; }
@@ -55,7 +59,12 @@ nav a:not(.btn):hover, nav a[aria-current] { text-decoration: underline var(--go
   background: linear-gradient(rgb(0 0 0 / 0.68), rgb(0 0 0 / 0.55) 110px, rgb(0 0 0 / 0.12) 40%, rgb(0 0 0 / 0.12) 52%, rgb(22 22 22 / 0.72) 84%, var(--ink));
 }
 .hero :focus-visible { outline-color: #fff; }
-.hero header, .hero section { position: relative; z-index: 2; }
+.hero section { position: relative; z-index: 2; }
+/* On the homepage the header sits clear over the photo, then turns white once you scroll. */
+.hero { padding-top: var(--header, 80px); }
+.hero header { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+.hero header.scrolled { color: var(--ink); background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px); }
+.hero header.scrolled :focus-visible { outline-color: var(--ink); }
 .hero section { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; padding-bottom: clamp(40px, 5vw, 68px); }
 .hero section .stack { gap: 14px; }
 .hero p { color: #fff; font-size: 20px; }
@@ -171,3 +180,10 @@ footer ul { padding: 0; list-style: none; }
 .form-status:empty { display: none; }
 .form-status.bad { color: #a31b12; }
 @media (max-width: 560px) { .pair-fields { grid-template-columns: 1fr; } }
+
+/* Scroll reveal and tilt cards (site.js). */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease var(--delay, 0ms), transform 0.6s ease var(--delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+.tilt { transition: transform 0.25s ease, box-shadow 0.25s ease; will-change: transform; }
+.tilt:hover { box-shadow: 0 14px 34px rgb(0 0 0 / 0.1); }
+.reveal.in.tilt { transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.6s ease; }
