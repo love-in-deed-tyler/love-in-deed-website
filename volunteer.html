@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://loveindeedtyler.org/img/bags.jpg">
 <link rel="icon" href="img/logo.jpg">
 <link rel="apple-touch-icon" href="img/logo.jpg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header>
@@ -30,7 +30,7 @@
     <h1>3 hours. Every other Wednesday. Feed 150+ families.</h1>
     <p class="lead">Love In Deed is run 100% by volunteers. Every Wednesday from 5:30 to 8:30 PM we hand out 300 to 400 bags of food to 150 to 200 East Texas families.</p>
     <p class="strong">Try it for 4 weeks. No pressure after that.</p>
-    <a class="btn big" href="mailto:lidtylertx@gmail.com?subject=I%20want%20to%20volunteer">Apply to volunteer</a>
+    <a class="btn big" href="#apply">Apply to volunteer</a>
   </div>
 
   <div class="tiles roles">
@@ -55,9 +55,42 @@
     <li><strong>Every other Wednesday.</strong> After that, you join the rotation.</li>
   </ol>
   <p class="note">Spots are limited each month, so applying does not guarantee a spot. We will reach out if it’s a fit.</p>
-  <div class="row"><a class="btn big" href="mailto:lidtylertx@gmail.com?subject=I%20want%20to%20volunteer">Apply to volunteer</a></div>
+  <section id="apply" class="apply" aria-labelledby="apply-title">
+    <h2 id="apply-title">Apply to volunteer</h2>
+    <p>It takes about 3 minutes. Spots are limited each month.</p>
+    <form id="apply-form" novalidate>
+      <div class="pair-fields">
+        <label>First name<input name="first" autocomplete="given-name" maxlength="60" required></label>
+        <label>Last name<input name="last" autocomplete="family-name" maxlength="60" required></label>
+      </div>
+      <div class="pair-fields">
+        <label>Cell number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="903-555-0100" maxlength="12" required></label>
+        <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="texts" checked> It’s OK to text me about volunteering</label>
+      <fieldset>
+        <legend>Where would you like to help?</legend>
+        <label class="choice"><input type="radio" name="role" value="check-in"> Check-In</label>
+        <label class="choice"><input type="radio" name="role" value="warehouse"> Warehouse</label>
+        <label class="choice"><input type="radio" name="role" value="either"> Either</label>
+      </fieldset>
+      <label>How did you hear about us?<input name="heard" maxlength="200"></label>
+      <label>Why do you want to serve with Love In Deed?<textarea name="why" maxlength="1500" required></textarea></label>
+      <label>Our leads run each night their way. If you saw a better way to do something, what would you do?<textarea name="better" maxlength="1500"></textarea></label>
+      <fieldset>
+        <legend>Can you serve 4 Wednesdays in a row, 5:30 to 8:30 PM?</legend>
+        <label class="choice"><input type="radio" name="weeks" value="yes"> Yes</label>
+        <label class="choice"><input type="radio" name="weeks" value="no"> No</label>
+      </fieldset>
+      <label>Who referred you, or which church or group are you with? (optional)<input name="referred" maxlength="200"></label>
+      <label class="robot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn big" type="submit">Send my application</button>
+    </form>
+    <p id="apply-status" class="form-status" role="status" tabindex="-1"></p>
+  </section>
 </div>
 </main>
+<script src="apply.js" defer></script>
 <footer>
   <div class="wrap">
     <div>

@@ -142,3 +142,24 @@ footer ul { padding: 0; list-style: none; }
   nav .btn { min-height: 44px; padding-inline: 18px; font-size: 15px; }
 }
 @media (max-width: 359px) { nav a.optional { display: none; } }
+
+/* Apply form */
+.apply { display: grid; gap: 14px; max-width: 720px; margin-top: 24px; padding: clamp(24px, 4vw, 44px); background: var(--soft); border-radius: var(--round); scroll-margin-top: 20px; }
+#apply-form { display: grid; gap: 18px; }
+#apply-form label { display: grid; gap: 6px; font-size: 16px; font-weight: 600; }
+#apply-form input:not([type=radio]):not([type=checkbox]), #apply-form textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-weight: 400; background: #fff; border: 1px solid #b8b8b2; border-radius: 14px;
+}
+#apply-form textarea { min-height: 110px; resize: vertical; }
+.pair-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#apply-form fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
+#apply-form legend { width: 100%; margin-bottom: 8px; font-weight: 600; }
+#apply-form .choice, #apply-form .check { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 500; }
+#apply-form .choice { padding: 0 18px; background: #fff; border: 1px solid #b8b8b2; border-radius: 14px; }
+#apply-form input[type=radio], #apply-form input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ink); }
+#apply-form .robot { position: absolute; left: -9999px; }
+#apply-form button { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+.form-status { color: var(--ink); font-weight: 600; }
+.form-status:empty { display: none; }
+.form-status.bad { color: #a31b12; }
+@media (max-width: 560px) { .pair-fields { grid-template-columns: 1fr; } }
