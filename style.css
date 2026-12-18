@@ -114,3 +114,31 @@ footer ul { padding: 0; list-style: none; }
 @media (max-width: 520px) {
   nav { width: 100%; }
 }
+
+/* Volunteer page */
+.lead { color: var(--ink); font-size: 20px; }
+.btn.big { min-height: 56px; padding-inline: 32px; font-size: 18px; }
+.volunteer { display: grid; gap: 28px; }
+.volunteer > .stack { gap: 20px; }
+.roles { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+.roles h2 { font-size: 28px; }
+.steps-title { margin-top: 24px; }
+.steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; max-width: 64ch; padding-left: 52px; color: var(--muted); counter-increment: step; }
+.steps li::before {
+  content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 34px; height: 34px;
+  color: var(--ink); font-weight: 700; background: var(--gold); border-radius: 50%;
+}
+.steps strong { color: var(--ink); }
+.note { font-size: 15px; }
+.asof { font-size: 14px; }
+.pair .tile .btn { margin-top: 6px; }
+@media (max-width: 760px) { .roles { grid-template-columns: 1fr; } }
+/* Four menu items on a phone: keep each on one line, and drop Questions (also in the footer) on the smallest phones. */
+@media (max-width: 520px) {
+  nav { justify-content: space-between; gap: 14px; }
+  nav a { white-space: nowrap; }
+  nav a:not(.btn) { font-size: 15px; }
+  nav .btn { min-height: 44px; padding-inline: 18px; font-size: 15px; }
+}
+@media (max-width: 359px) { nav a.optional { display: none; } }
