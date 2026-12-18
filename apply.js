@@ -55,12 +55,11 @@ form.addEventListener("submit", async (e) => {
     done();
   } catch {
     button.disabled = false;
-    button.textContent = "Send my application";
+    button.textContent = "Send my volunteer request";
     say("That didn’t send. Please check your connection and try again, or email lidtylertx@gmail.com.", true);
   }
 });
 
 function done() {
-  form.hidden = true;
-  say("Thank you! We read every application. If it’s a fit this month, our volunteer coordinator will call you.");
+  window.location.href = "thank-you.html";
 }

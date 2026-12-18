@@ -143,6 +143,13 @@ footer ul { padding: 0; list-style: none; }
 }
 @media (max-width: 359px) { nav a.optional { display: none; } }
 
+/* Thank-you page */
+.thanks { display: grid; gap: 28px; }
+.thanks-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.thanks-top .photo { aspect-ratio: 4 / 3; }
+.thanks-top img { object-position: 50% 30%; }
+@media (max-width: 760px) { .thanks-top { grid-template-columns: 1fr; } }
+
 /* Apply form */
 .apply { display: grid; gap: 14px; max-width: 720px; margin-top: 24px; padding: clamp(24px, 4vw, 44px); background: var(--soft); border-radius: var(--round); scroll-margin-top: 20px; }
 #apply-form { display: grid; gap: 18px; }
