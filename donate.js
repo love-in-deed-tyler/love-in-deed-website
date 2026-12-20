@@ -9,7 +9,7 @@ const GIVING = {
   counters: [
     { value: 13766, label: "bags of food handed out" },
     { value: 6883, label: "family visits, 2 bags each" },
-    { value: 26900, label: "people fed, counting every visit" },
+    { value: 26900, label: "meals served" },
     { value: 6700, label: "kids fed" },
   ],
   countersNote: "January 1 to December 16, 2026 · 47 Wednesdays · 100% volunteer",
