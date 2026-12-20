@@ -1,15 +1,18 @@
 // Donate page: the counters and the "what your gift does" slider.
 // Every number lives here. Change them in this one place.
 const GIVING = {
-  sample: true, // true shows a "Sample numbers" label. Set to false once the real numbers are in.
+  sample: true, // true shows a "Sample numbers" label on the goal bar. Set to false once the real goal is in.
   zeffy: "https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed",
   costPerBag: 300 / 104, // $25 a month = 2 bags every Wednesday for a year (104 bags for $300)
   bagsPerFamily: 2,
+  // 2026 totals, January 1 to December 16 (47 Wednesdays). Families = half the bags (2 bags each, counting every visit).
   counters: [
-    { value: 7800, label: "families served in 2026" },
-    { value: 15600, label: "bags of food in 2026" },
-    { value: 5300000, label: "pounds of food since 1987", short: true },
+    { value: 13766, label: "bags of food handed out" },
+    { value: 6883, label: "family visits, 2 bags each" },
+    { value: 26900, label: "people fed, counting every visit" },
+    { value: 6700, label: "kids fed" },
   ],
+  countersNote: "January 1 to December 16, 2026 · 47 Wednesdays · 100% volunteer",
   goal: { year: 2027, raised: 4250, target: 30000, monthlyGivers: 38 },
 };
 
@@ -29,6 +32,7 @@ const GIVING = {
     counters.innerHTML = GIVING.counters
       .map((c) => `<p class="tile"><strong data-to="${c.value}"${c.short ? " data-short" : ""}>0</strong> ${c.label}</p>`)
       .join("");
+    counters.insertAdjacentHTML("afterend", `<p class="asof">${GIVING.countersNote}</p>`);
     const run = (el) => {
       const to = Number(el.dataset.to), short = "short" in el.dataset;
       if (still) return showNumber(el, to, short);

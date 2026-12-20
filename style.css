@@ -222,3 +222,7 @@ footer ul { padding: 0; list-style: none; }
 .bar { height: 18px; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
 .bar i { display: block; width: 0; height: 100%; background: var(--gold); border-radius: 10px; transition: width 1.4s ease; }
 .result p:empty { display: none; }
+.year-title { margin-top: 8px; font-size: clamp(26px, 3vw, 34px); }
+.numbers.four { grid-template-columns: repeat(4, 1fr); }
+.giving .asof { margin-top: 10px; }
+@media (max-width: 900px) { .numbers.four { grid-template-columns: 1fr 1fr; } }
