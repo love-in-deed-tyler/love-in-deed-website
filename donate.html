@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donate | Love In Deed</title>
-<meta name="description" content="Give to Love In Deed.">
+<meta name="description" content="See what your gift does. $25 a month feeds a family every Wednesday in Tyler.">
 <meta property="og:title" content="Donate | Love In Deed">
-<meta property="og:description" content="Give to Love In Deed.">
+<meta property="og:description" content="See what your gift does. $25 a month feeds a family every Wednesday in Tyler.">
 <meta property="og:image" content="https://loveindeedtyler.org/img/bags.jpg">
 <link rel="icon" href="img/logo.jpg">
 <link rel="apple-touch-icon" href="img/logo.jpg">
-<link rel="stylesheet" href="style.css?v=8">
-<meta http-equiv="refresh" content="0; url=https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header>
@@ -21,15 +20,53 @@
       <a href="how-do-i-get-help.html">Get food</a>
       <a class="optional" href="faq.html">Questions</a>
       <a href="volunteer.html">Volunteer</a>
-      <a class="btn" href="https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">Donate</a>
+      <a class="btn" href="donate.html" aria-current="page">Donate</a>
     </nav>
   </div>
 </header>
 <main>
-<div class="wrap plain stack">
-  <h1>Donate</h1>
-  <p>Taking you to our giving page on Zeffy.</p>
-  <a class="btn" href="https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">Donate on Zeffy</a>
+<div class="wrap plain giving">
+  <div class="stack">
+    <h1>Every gift puts food on a table.</h1>
+    <p class="lead">Every Wednesday we hand out 300 to 400 bags of food to 150 to 200 East Texas families. See what your gift does.</p>
+    <p class="sample" data-sample hidden>Sample numbers, to be updated</p>
+  </div>
+
+  <div id="counters" class="tiles numbers" aria-label="What we’ve done together"></div>
+
+  <section id="calc" class="tile calc" aria-labelledby="calc-title">
+    <h2 id="calc-title">What your gift does</h2>
+    <fieldset class="how">
+      <legend class="visually-hidden">How often</legend>
+      <label><input type="radio" name="how" value="monthly" checked> Monthly</label>
+      <label><input type="radio" name="how" value="once"> One time</label>
+    </fieldset>
+    <div class="picks" aria-label="Quick amounts">
+      <button type="button" data-pick="25">$25</button>
+      <button type="button" data-pick="50">$50</button>
+      <button type="button" data-pick="100">$100</button>
+      <button type="button" data-pick="1000">$1,000</button>
+    </div>
+    <label class="amount"><span data-amount>$25</span><input type="range" min="0" step="1" aria-label="Gift amount"></label>
+    <div class="result" aria-live="polite">
+      <p class="big" data-big></p>
+      <p class="what" data-what></p>
+      <div class="bags" aria-hidden="true"></div>
+      <p class="more" data-more></p>
+    </div>
+    <div class="row">
+      <a class="btn big" data-give href="https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">Give $25 monthly</a>
+    </div>
+    <p class="note">You’ll pick the amount and how often on Zeffy. Zeffy charges Love In Deed no fees, so your whole gift goes to the ministry. Each bag icon is one family’s 2 bags.</p>
+  </section>
+
+  <section id="goal" class="tile goal" aria-labelledby="goal-title">
+    <h2 id="goal-title"><span data-raised></span> raised toward our <span data-year></span> goal of <span data-target></span></h2>
+    <div class="bar" role="progressbar" aria-label="Raised toward our goal" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p>Thank you to our <span data-givers></span>. Love In Deed is 100% volunteer-run since 1987.</p>
+  </section>
+
+  <p class="row"><a class="link" href="https://www.zeffy.com/en-US/ticketing/lid-merch">Shop Love In Deed merch</a><a class="link" href="volunteer.html">Give your time instead</a></p>
 </div>
 </main>
 <footer>
@@ -51,5 +88,6 @@
   </div>
 </footer>
 <script src="site.js?v=1" defer></script>
+<script src="donate.js?v=1" defer></script>
 </body>
 </html>
