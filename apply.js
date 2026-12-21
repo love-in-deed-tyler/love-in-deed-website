@@ -28,6 +28,9 @@ form.addEventListener("submit", async (e) => {
   if (!f.role.value) return say("Please pick where you would like to help.", true);
   if (!f.why.value.trim()) return say("Please tell us why you want to serve.", true);
   if (!f.weeks.value) return say("Please answer whether you can serve 4 Wednesdays in a row.", true);
+  if (!f.months.value) return say("Please answer whether you can join us every other Wednesday for 6 months.", true);
+  // Not sent: the rotation is the heart of how we serve, so we'd rather hear from them when it fits.
+  if (f.months.value === "no") return say("No worries, life gets full! Our rotation is every other Wednesday for 6 months, so we’d love to hear from you when you have room for that. We’ll be here.");
   // Left empty by people; filled in by spam robots.
   if (f.website.value) return done();
   const button = form.querySelector("button[type=submit]");
