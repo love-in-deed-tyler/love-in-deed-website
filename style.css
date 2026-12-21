@@ -226,3 +226,5 @@ footer ul { padding: 0; list-style: none; }
 .numbers.four { grid-template-columns: repeat(4, 1fr); }
 .giving .asof { margin-top: 10px; }
 @media (max-width: 900px) { .numbers.four { grid-template-columns: 1fr 1fr; } }
+.why { max-width: 64ch; color: var(--ink); }
+.why em { font-style: italic; }
