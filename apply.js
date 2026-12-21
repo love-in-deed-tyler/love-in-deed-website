@@ -56,7 +56,7 @@ form.addEventListener("submit", async (e) => {
   } catch {
     button.disabled = false;
     button.textContent = "Send my volunteer request";
-    say("That didn’t send. Please check your connection and try again, or email lidtylertx@gmail.com.", true);
+    say("That didn’t send. Please check your connection and try again, or email gabe@loveindeedtyler.org.", true);
   }
 });
 
