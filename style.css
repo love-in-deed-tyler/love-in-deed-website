@@ -161,21 +161,21 @@ footer ul { padding: 0; list-style: none; }
 
 /* Apply form */
 .apply { display: grid; gap: 14px; max-width: 720px; margin-top: 24px; padding: clamp(24px, 4vw, 44px); background: var(--soft); border-radius: var(--round); scroll-margin-top: 20px; }
-#apply-form { display: grid; gap: 18px; }
-#apply-form[hidden] { display: none; }
-#apply-form label { display: grid; gap: 6px; font-size: 16px; font-weight: 600; }
-#apply-form input:not([type=radio]):not([type=checkbox]), #apply-form textarea {
+:is(#apply-form, #texts-form) { display: grid; gap: 18px; }
+:is(#apply-form, #texts-form)[hidden] { display: none; }
+:is(#apply-form, #texts-form) label { display: grid; gap: 6px; font-size: 16px; font-weight: 600; }
+:is(#apply-form, #texts-form) input:not([type=radio]):not([type=checkbox]), :is(#apply-form, #texts-form) textarea {
   width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-weight: 400; background: #fff; border: 1px solid #b8b8b2; border-radius: 14px;
 }
-#apply-form textarea { min-height: 110px; resize: vertical; }
+:is(#apply-form, #texts-form) textarea { min-height: 110px; resize: vertical; }
 .pair-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-#apply-form fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
-#apply-form legend { width: 100%; margin-bottom: 8px; font-weight: 600; }
-#apply-form .choice, #apply-form .check { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 500; }
-#apply-form .choice { padding: 0 18px; background: #fff; border: 1px solid #b8b8b2; border-radius: 14px; }
-#apply-form input[type=radio], #apply-form input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ink); }
-#apply-form .robot { position: absolute; left: -9999px; }
-#apply-form button { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+:is(#apply-form, #texts-form) fieldset { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
+:is(#apply-form, #texts-form) legend { width: 100%; margin-bottom: 8px; font-weight: 600; }
+:is(#apply-form, #texts-form) .choice, :is(#apply-form, #texts-form) .check { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 500; }
+:is(#apply-form, #texts-form) .choice { padding: 0 18px; background: #fff; border: 1px solid #b8b8b2; border-radius: 14px; }
+:is(#apply-form, #texts-form) input[type=radio], :is(#apply-form, #texts-form) input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ink); }
+:is(#apply-form, #texts-form) .robot { position: absolute; left: -9999px; }
+:is(#apply-form, #texts-form) button { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
 .form-status { color: var(--ink); font-weight: 600; }
 .form-status:empty { display: none; }
 .form-status.bad { color: #a31b12; }
@@ -228,3 +228,21 @@ footer ul { padding: 0; list-style: none; }
 @media (max-width: 900px) { .numbers.four { grid-template-columns: 1fr 1fr; } }
 .why { max-width: 64ch; color: var(--ink); }
 .why em { font-style: italic; }
+
+/* Text sign-up page (/texts): English or Spanish, picked by the two buttons at the top. */
+.lang-switch { display: flex; gap: 8px; margin-bottom: 20px; }
+.lang-switch button { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 700; background: #fff; border: 1px solid #b8b8b2; border-radius: 14px; cursor: pointer; }
+.lang-switch button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+html[lang=en] .pick [lang=es], html[lang=es] .pick [lang=en] { display: none !important; }
+#texts-form .check { align-items: flex-start; }
+#texts-form .check input { margin-top: 3px; flex: none; }
+.done-box { padding: 22px; background: #fff; border-radius: var(--round); font-weight: 600; }
+.done-box[hidden] { display: none; }
+
+/* Printable QR poster (texts-poster.html). */
+.poster { max-width: 720px; margin: 0 auto; padding: 40px 24px; text-align: center; display: grid; gap: 18px; justify-items: center; }
+.poster h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.05; }
+.poster .es { color: var(--muted); }
+.poster img.qr { width: min(80vw, 380px); height: auto; }
+.poster .url { font-size: 22px; font-weight: 700; }
+@media print { header, footer, .no-print { display: none !important; } .poster { padding: 0; } }

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text reminders | Love In Deed</title>
+<meta name="description" content="Get a free text before Love In Deed food distribution each Wednesday, plus updates like weather closures. Recordatorios por texto.">
+<meta property="og:title" content="Text reminders | Love In Deed">
+<meta property="og:description" content="Get a free text before Love In Deed food distribution each Wednesday, plus updates like weather closures. Recordatorios por texto.">
+<meta property="og:image" content="https://loveindeedtyler.org/img/bags.jpg">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Love In Deed home"><span class="mark" aria-hidden="true"><i></i></span> Love In Deed</a>
+    <nav aria-label="Main">
+      <a href="how-do-i-get-help.html">Get food</a>
+      <a class="optional" href="faq.html">Questions</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a class="btn" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap plain pick">
+  <div class="lang-switch" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="es" aria-pressed="false">Español</button>
+  </div>
+  <div class="stack">
+    <h1><span lang="en">Get text reminders</span><span lang="es">Reciba recordatorios por texto</span></h1>
+    <p class="lead"><span lang="en">Get a free text before food distribution on Wednesdays, plus updates like weather closures.</span><span lang="es">Reciba un texto gratis antes de la distribución de comida los miércoles, y avisos como cierres por el clima.</span></p>
+  </div>
+  <section class="apply" aria-label="Sign up / Inscribirse">
+    <form id="texts-form" novalidate>
+      <div class="pair-fields">
+        <label><span lang="en">First name</span><span lang="es">Nombre</span><input name="first" autocomplete="given-name" maxlength="60" required></label>
+        <label><span lang="en">Cell number</span><span lang="es">Número de celular</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="903-555-0100" maxlength="12" required></label>
+      </div>
+      <label class="check"><input type="checkbox" name="agree"> <span><span lang="en">Yes, text me food distribution reminders and updates from Love In Deed at this number. Message frequency varies, about 1 to 2 a week. Message and data rates may apply. Reply STOP to stop, HELP for help. You don’t have to sign up to get food. See our <a href="privacy.html#texts">privacy policy</a>.</span><span lang="es">Sí, envíenme por texto recordatorios y avisos de la distribución de comida de Love In Deed a este número. La frecuencia varía, de 1 a 2 por semana. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar, HELP para ayuda. No tiene que inscribirse para recibir comida. Vea nuestra <a href="privacy.html#texts">política de privacidad</a>.</span></span></label>
+      <label class="robot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn big" type="submit"><span lang="en">Sign me up</span><span lang="es">Inscribirme</span></button>
+    </form>
+    <p id="texts-status" class="form-status" role="status" tabindex="-1"></p>
+    <div id="texts-done" class="done-box" hidden>
+      <p lang="en">You’re signed up! Watch for texts from (903) 636-8996. Reply STOP anytime to stop.</p>
+      <p lang="es">¡Ya está inscrito! Espere textos del (903) 636-8996. Responda STOP en cualquier momento para cancelar.</p>
+    </div>
+  </section>
+  <p class="note"><span lang="en">Food distribution is every Wednesday. Registration 6:00–6:45 PM, 10344 State Highway 31 E, Tyler.</span><span lang="es">La distribución de comida es cada miércoles. Registro de 6:00 a 6:45 PM, 10344 State Highway 31 E, Tyler.</span></p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="brand"><span class="mark" aria-hidden="true"><i></i></span> Love In Deed</p>
+      <p>10344 State Highway 31 E<br>Tyler, TX 75702</p>
+    </div>
+    <ul>
+      <li><a href="tel:+19036368996">(903) 636-8996</a></li>
+      <li><a href="mailto:gabe@loveindeedtyler.org">gabe@loveindeedtyler.org</a></li>
+    </ul>
+    <ul>
+      <li><a href="faq.html">Questions</a></li>
+      <li><a href="https://portal.loveindeedtyler.org">Volunteer check-in</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li>© 2026 Love In Deed</li>
+    </ul>
+  </div>
+</footer>
+<script src="texts.js" defer></script>
+<script src="site.js?v=1" defer></script>
+</body>
+</html>
