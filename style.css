@@ -81,6 +81,8 @@ nav a:not(.btn):hover, nav a[aria-current] { text-decoration: underline var(--go
 dt { margin-bottom: 4px; color: var(--muted); font-size: 15px; }
 dd { font-size: 19px; line-height: 1.45; }
 dd::first-line { font-weight: 600; }
+.must { margin-top: 6px; color: var(--muted); font-size: 15px; font-style: italic; }
+.must::first-line { font-weight: 400; }
 
 .section { padding-block: clamp(56px, 7vw, 92px); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
