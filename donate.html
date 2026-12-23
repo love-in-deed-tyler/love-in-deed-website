@@ -36,6 +36,7 @@
     <div id="counters" class="tiles numbers four" aria-label="Our 2026 together"></div>
   </div>
 
+  <div class="gift">
   <section id="calc" class="tile calc" aria-labelledby="calc-title">
     <h2 id="calc-title">What your gift does</h2>
     <fieldset class="how">
@@ -49,23 +50,21 @@
       <button type="button" data-pick="100">$100</button>
       <button type="button" data-pick="1000">$1,000</button>
     </div>
-    <label class="amount"><span data-amount>$25</span><input type="range" min="0" step="1" aria-label="Gift amount"></label>
-    <div class="result" aria-live="polite">
-      <p class="big" data-big></p>
-      <p class="what" data-what></p>
+    <div class="gives" aria-live="polite">
+      <strong data-amount>$25</strong>
+      <p><b data-big></b> <span data-what></span></p>
+    </div>
+    <input class="slide" type="range" min="0" step="1" aria-label="Gift amount">
+    <div>
       <div class="bags" aria-hidden="true"></div>
-      <p class="more" data-more></p>
+      <p class="note" data-more></p>
     </div>
-    <div class="row">
-      <a class="btn big" data-give href="#give">Give $25 monthly</a>
-    </div>
-    <p class="note">Each bag icon is one family’s 2 bags.</p>
   </section>
 
   <section id="give" class="give-here" aria-labelledby="give-title">
     <h2 id="give-title">Give here</h2>
-    <p class="note">You never leave this page. Zeffy handles the payment securely and charges Love In Deed no fees.</p>
-    <p class="once" data-once hidden>Giving one time? Tap <strong>One-time</strong> on the form below.</p>
+    <p class="note">Zeffy handles the payment securely and charges Love In Deed no fees.</p>
+    <p class="once" data-once hidden>Giving one time? Tap <strong>One-time</strong> on this form.</p>
     <!-- Zeffy's own embed code. If their script can't load, the plain form shows instead. -->
     <div class="form">
       <div data-zeffy-embed data-form-url="/embed/donation-form/donate-to-love-in-deed"></div>
@@ -76,6 +75,7 @@
     </div>
     <p class="note">Want to use Apple Pay, or don’t see the form? <a class="link" data-zeffy href="https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">Open it on Zeffy</a></p>
   </section>
+  </div>
 
   <p class="row"><a class="link" href="volunteer.html">Give your time instead</a></p>
 </div>

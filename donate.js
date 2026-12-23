@@ -75,10 +75,10 @@ const GIVING = {
   slider.value = steps.indexOf(25);
   const out = {
     big: calc.querySelector("[data-big]"), what: calc.querySelector("[data-what]"), more: calc.querySelector("[data-more]"),
-    amount: calc.querySelector("[data-amount]"), bags: calc.querySelector(".bags"), give: calc.querySelector("[data-give]"),
+    amount: calc.querySelector("[data-amount]"), bags: calc.querySelector(".bags"),
   };
   const bag = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 14H4L5 8h3Zm2 0h4V6a2 2 0 0 0-4 0v2Z"/></svg>';
-  const MAX_ICONS = 60;
+  const MAX_ICONS = 30;
 
   const draw = () => {
     const amount = steps[slider.value];
@@ -115,8 +115,7 @@ const GIVING = {
     slider.setAttribute("aria-valuetext", `${money(amount)} ${monthly ? "a month" : "one time"}`);
     out.big.textContent = big;
     out.what.textContent = what;
-    out.more.textContent = more;
-    out.give.textContent = `Give ${money(amount)} ${monthly ? "monthly" : "now"}`;
+    out.more.textContent = more && `${more}. Each icon is one family’s 2 bags.`;
 
     // One icon per family (2 bags each).
     const icons = Math.max(1, Math.round(families));
@@ -156,7 +155,6 @@ const GIVING = {
   };
   calc.addEventListener("input", soon);
   calc.addEventListener("click", soon);
-  out.give.addEventListener("click", fill);
   if (document.readyState === "complete") fill();
   else addEventListener("load", fill);
 })();
