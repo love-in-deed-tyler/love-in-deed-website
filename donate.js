@@ -75,11 +75,8 @@ const GIVING = {
   slider.value = steps.indexOf(25);
   const out = {
     big: calc.querySelector("[data-big]"), what: calc.querySelector("[data-what]"), more: calc.querySelector("[data-more]"),
-    amount: calc.querySelector("[data-amount]"), bags: calc.querySelector(".bags"),
+    amount: calc.querySelector("[data-amount]"),
   };
-  const bag = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 14H4L5 8h3Zm2 0h4V6a2 2 0 0 0-4 0v2Z"/></svg>';
-  const MAX_ICONS = 30;
-
   const draw = () => {
     const amount = steps[slider.value];
     const monthly = calc.querySelector("input[name=how]:checked").value === "monthly";
@@ -96,7 +93,7 @@ const GIVING = {
         big = (Number.isInteger(families) ? "" : "About ") + count(n, "family", "families");
         what = "fed every Wednesday for a whole year";
       }
-      more = families < 1 ? `${money(amount * 12)} a year` : `${money(amount * 12)} a year · ${bagsYear.toLocaleString("en-US")} bags of food`;
+      more = families < 1 ? "" : `${bagsYear.toLocaleString("en-US")} bags of food`;
     } else {
       // Count bags first, so the families and bags never disagree.
       const bags = Math.round(amount / GIVING.costPerBag);
@@ -115,13 +112,7 @@ const GIVING = {
     slider.setAttribute("aria-valuetext", `${money(amount)} ${monthly ? "a month" : "one time"}`);
     out.big.textContent = big;
     out.what.textContent = what;
-    out.more.textContent = more && `${more}. Each icon is one family’s 2 bags.`;
-
-    // One icon per family (2 bags each).
-    const icons = Math.max(1, Math.round(families));
-    out.bags.innerHTML =
-      bag.repeat(Math.min(icons, MAX_ICONS)) +
-      (icons > MAX_ICONS ? `<span>+${(icons - MAX_ICONS).toLocaleString("en-US")} more</span>` : "");
+    out.more.textContent = more;
     for (const b of calc.querySelectorAll("[data-pick]")) b.setAttribute("aria-pressed", String(Number(b.dataset.pick) === amount));
   };
 
