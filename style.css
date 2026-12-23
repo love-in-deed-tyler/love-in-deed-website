@@ -198,7 +198,7 @@ footer ul { padding: 0; list-style: none; }
 /* The photo sits under the slider on computers and above it on phones. */
 .gift-left { display: grid; gap: 28px; }
 .gift-left .photo { height: clamp(220px, 52vw, 380px); }
-.gift-left img { object-position: 60% 92%; }
+.gift-left img { object-position: 50% 78%; }
 @media (max-width: 899px) { .gift-left .photo { order: -1; } }
 @media (min-width: 900px) { .gift-left .photo { height: 250px; } }
 @media (min-width: 900px) { .gift { grid-template-columns: 1fr 1fr; align-items: start; } }
