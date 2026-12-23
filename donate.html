@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://loveindeedtyler.org/img/bags.jpg">
 <link rel="icon" href="img/logo.jpg">
 <link rel="apple-touch-icon" href="img/logo.jpg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header>
@@ -57,11 +57,25 @@
       <p class="more" data-more></p>
     </div>
     <div class="row">
-      <a class="btn big" data-give href="https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">Give $25 monthly</a>
+      <a class="btn big" data-give href="#give">Give $25 monthly</a>
     </div>
-    <p class="note">You’ll pick the amount and how often on Zeffy. Zeffy charges Love In Deed no fees, so your whole gift goes to the ministry. Each bag icon is one family’s 2 bags.</p>
+    <p class="note">Each bag icon is one family’s 2 bags.</p>
   </section>
 
+  <section id="give" class="give-here" aria-labelledby="give-title">
+    <h2 id="give-title">Give here</h2>
+    <p class="note">You never leave this page. Zeffy handles the payment securely and charges Love In Deed no fees.</p>
+    <p class="once" data-once hidden>Giving one time? Tap <strong>One-time</strong> on the form below.</p>
+    <!-- Zeffy's own embed code. If their script can't load, the plain form shows instead. -->
+    <div class="form">
+      <div data-zeffy-embed data-form-url="/embed/donation-form/donate-to-love-in-deed"></div>
+      <div class="plain-form" data-zeffy-embed-fallback style="display:none">
+        <iframe title="Donation form powered by Zeffy" data-zeffy-embed-src="https://www.zeffy.com/embed/donation-form/donate-to-love-in-deed" allow="payment"></iframe>
+      </div>
+      <script src="https://www.zeffy.com/embed/v2/zeffy-embed.js" onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){f.src=f.getAttribute('data-zeffy-embed-src');});});"></script>
+    </div>
+    <p class="note">Want to use Apple Pay, or don’t see the form? <a class="link" data-zeffy href="https://www.zeffy.com/en-US/donation-form/donate-to-love-in-deed">Open it on Zeffy</a></p>
+  </section>
 
   <p class="row"><a class="link" href="volunteer.html">Give your time instead</a></p>
 </div>
@@ -88,6 +102,6 @@
   </div>
 </footer>
 <script src="site.js?v=1" defer></script>
-<script src="donate.js?v=3" defer></script>
+<script src="donate.js?v=4" defer></script>
 </body>
 </html>

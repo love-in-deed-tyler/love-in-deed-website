@@ -77,7 +77,6 @@ const GIVING = {
     big: calc.querySelector("[data-big]"), what: calc.querySelector("[data-what]"), more: calc.querySelector("[data-more]"),
     amount: calc.querySelector("[data-amount]"), bags: calc.querySelector(".bags"), give: calc.querySelector("[data-give]"),
   };
-  out.give.href = GIVING.zeffy;
   const bag = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 14H4L5 8h3Zm2 0h4V6a2 2 0 0 0-4 0v2Z"/></svg>';
   const MAX_ICONS = 60;
 
@@ -133,4 +132,31 @@ const GIVING = {
     b.addEventListener("click", () => { slider.value = steps.indexOf(Number(b.dataset.pick)); draw(); });
   }
   draw();
+
+  // Carry the slider's amount into the Zeffy form and its link. Zeffy reads "amount" from the address but doesn't
+  // document it, and has nothing for monthly or one time: the form opens on whatever Zeffy's own settings say (monthly).
+  const link = document.querySelector("[data-zeffy]");
+  const once = document.querySelector("[data-once]");
+  const withAmount = (address) => {
+    const url = new URL(address);
+    url.searchParams.set("amount", steps[slider.value]);
+    return url.href;
+  };
+  let filled, wait, tries = 0;
+  const soon = () => { clearTimeout(wait); wait = setTimeout(fill, 600); };
+  const fill = () => {
+    clearTimeout(wait);
+    once.hidden = calc.querySelector("input[name=how]:checked").value === "monthly";
+    link.href = withAmount(GIVING.zeffy);
+    const frame = document.querySelector("#give iframe[src]");
+    if (!frame && tries++ < 20) soon(); // Zeffy adds its form a moment after the page loads
+    if (!frame || filled === slider.value) return;
+    filled = slider.value;
+    frame.src = withAmount(frame.src);
+  };
+  calc.addEventListener("input", soon);
+  calc.addEventListener("click", soon);
+  out.give.addEventListener("click", fill);
+  if (document.readyState === "complete") fill();
+  else addEventListener("load", fill);
 })();
