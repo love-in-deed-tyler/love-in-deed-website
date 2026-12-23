@@ -5,7 +5,7 @@ Plain HTML and one stylesheet, no build step. Replaces the GoDaddy Website Build
 - Host: GitHub Pages, free, from `main` in the `love-in-deed-tyler` organization. Every push to `main` goes live. Everything must stay at $0.
 - The header and footer are repeated in every page. Change all of them together.
 - Keep the file names: `/faq`, `/how-do-i-get-help` and `/donate` are addresses the old site used.
-- Donations are on Zeffy. No merch link for now (the owner took it off 2026-12-20, none available). GitHub Pages can't receive forms, so contact is by phone and email.
+- Donations are on Zeffy. No merch link for now (the owner took it off 2026-12-20, none available). GitHub Pages can't receive forms, so contact is by email only (gabe@loveindeedtyler.org). The owner took the phone number off the website 2026-12-23; it stays only where the text program needs it: the texts sections of `terms.html` and `privacy.html`, and the signed-up message on `texts.html`. Don't add it back elsewhere.
 - Say "Love In Deed", never "Love Indeed".
 - Links between pages are relative, so the site works at a test address and at the real domain.
 - Live at loveindeedtyler.org since 2026-12-20 (the `CNAME` file; DNS stays at GoDaddy: four A records to GitHub Pages and `www` to love-in-deed-tyler.github.io). Never touch the domain's email (MX, TXT) settings in GoDaddy.
