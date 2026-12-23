@@ -195,15 +195,19 @@ footer ul { padding: 0; list-style: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .gift { display: grid; gap: 28px; }
 .gift > * { min-width: 0; }
-/* The four numbers, two by two, beside the photo. On phones the photo goes under them. */
+/* The four numbers, two by two, beside the photo and exactly as tall. On phones the photo goes under them. */
 .year { display: grid; gap: 28px; }
 .year > * { min-width: 0; }
-.year .photo { height: clamp(220px, 52vw, 380px); }
-.year img { object-position: 50% 78%; }
+/* The owner's crop: the crew and the food, without the ceiling. The image is a bit wider than its frame, kept to the bottom. */
+.year .photo { position: relative; }
+.year .photo::before { content: ""; display: block; padding-top: 57%; }
+.year img { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; object-position: 50% 100%; }
 @media (min-width: 900px) {
   .year { grid-template-columns: 1fr 1fr; }
-  .year .photo { position: relative; height: auto; min-height: 300px; }
-  .year img { position: absolute; }
+  .year > :first-child { display: flex; flex-direction: column; }
+  .year .numbers { flex: 1; grid-auto-rows: 1fr; }
+  .year .numbers > * { display: flex; flex-direction: column; justify-content: center; padding: 14px 24px; font-size: 16px; line-height: 1.35; }
+  .year .numbers strong { margin-bottom: 4px; font-size: clamp(30px, 3.2vw, 40px); }
 }
 @media (min-width: 900px) { .gift { grid-template-columns: 1fr 1fr; align-items: start; } }
 .calc { display: grid; gap: 18px; padding: clamp(22px, 2.6vw, 34px); }
