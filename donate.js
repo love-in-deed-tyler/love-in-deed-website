@@ -93,7 +93,7 @@ const GIVING = {
         big = (Number.isInteger(families) ? "" : "About ") + count(n, "family", "families");
         what = "fed every Wednesday for a whole year";
       }
-      more = families < 1 ? "" : `${bagsYear.toLocaleString("en-US")} bags of food`;
+      more = families < 1 ? "" : `${bagsYear.toLocaleString("en-US")} bags of food for the year`;
     } else {
       // Count bags first, so the families and bags never disagree.
       const bags = Math.round(amount / GIVING.costPerBag);
